@@ -1202,6 +1202,21 @@ app.post('/add/user/info', async (req, res) => {
     }
 });
 
+// Get all user data
+app.get('/all/userdata', async (req, res) => {
+    try {
+        const snapshot = await db.collection('husers').get();
+        let husersList = [];
+        snapshot.forEach(doc => {
+            husersList.push({ id: doc.id, ...doc.data() });
+        });
+        res.json({ status: 'success', data: husersList });
+    } catch (error) {
+        console.log(error);
+        res.json({ status: 'fail', text: 'Failed to fetch users', data: [] });
+    }
+});
+
 app.listen(80, () => {
     console.log('Server was started on port 80.');
 });
