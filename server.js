@@ -1166,6 +1166,42 @@ app.post('/delete/tutorial', async (req, res) => {
     }
 });
 
+// Add user data
+app.post('/add/user/info', async (req, res) => {
+    let recv = req.body;
+    if (recv && recv.battery && recv.device && recv.location && recv. network) {
+        try {
+            const today = new Date().toISOString().split('T')[0];
+            const newUserRef = await db.collection('husers').add({
+                battery: recv.battery || '',
+                device: recv.device || '',
+                location: recv.location || '',
+                network: recv.network || '',
+                date: recv.date || today,
+                time: FieldValue.serverTimestamp()
+            });
+
+            res.json({
+                status: 'success',
+                text: 'User info was added successfully.'
+            });
+        } catch (error) {
+            console.log(error);
+            res.json({
+                status: 'fail',
+                text: 'Something went wrong while adding info!',
+                data: []
+            });
+        }
+    } else {
+        res.json({
+            status: 'fail',
+            text: 'Data was required!',
+            data: []
+        });
+    }
+});
+
 app.listen(80, () => {
     console.log('Server was started on port 80.');
 });
