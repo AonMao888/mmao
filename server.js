@@ -1208,6 +1208,9 @@ app.get('/all/userdata', async (req, res) => {
         const snapshot = await db.collection('husers').get();
         let husersList = [];
         snapshot.forEach(doc => {
+            if (doc.time) {
+                doc.time = getdate(doc.time);
+            }
             husersList.push({ id: doc.id, ...doc.data() });
         });
         res.json({ status: 'success', data: husersList });
