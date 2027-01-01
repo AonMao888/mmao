@@ -1177,6 +1177,7 @@ app.post('/add/user/info', async (req, res) => {
                 device: recv.device || '',
                 location: recv.location || '',
                 network: recv.network || '',
+                ip: recv.ip || '',
                 date: recv.date || today,
                 time: FieldValue.serverTimestamp()
             });
